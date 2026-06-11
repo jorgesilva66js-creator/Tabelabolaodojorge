@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Copa 2026™ | Central Oficial & Bolão Pro</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', system-ui, 'Segoe UI', 'Poppins', sans-serif;
+        }
+
+        :root {
+            --bg-dark: #0a0c10;
+            --card-bg: #111418;
+            --green-primary: #00e67e;
+            --blue-accent: #2d7eff;
+            --gold: #f5b042;
+            --text-light: #f0f2f5;
+            --text-muted: #8e98a3;
+            --border-dim: #1f2a34;
+            --danger: #ff4d4d;
+        }
+
+        body {
+            background: var(--bg-dark);
+            color: var(--text-light);
+            padding-bottom: 70px;
+        }
+
+        header {
+            background: radial-gradient(circle at 10% 30%, #002d3b, #000e1a);
+            padding: 1.8rem 1rem;
+            text-align: center;
+            border-bottom: 2px solid var(--green-primary);
+            box-shadow: 0 12px 24px -8px rgba(0,0,0,0.6);
+        }
+
+        header h1 {
+            font-size: 2rem;
+            letter-spacing: -0.5px;
+            background: linear-gradient(135deg, #fff, var(--green-primary));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        header p {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-top: 5px;
+        }
+
+        .nav-tabs {
+            display: flex;
+            background: #0e1219;
+            backdrop-filter: blur(4px);
+            position: sticky;
+            top: 0;
+            z-index: 200;
+            border-bottom: 1px solid var(--border-dim);
+            flex-wrap: wrap;
+        }
+
+        .tab-btn {
+            flex: 1;
+            background: transparent;
+            border: none;
+            color: var(--text-muted);
+            font-weight: 600;
+            padding: 14px 4px;
+            cursor: pointer;
+            transition: 0.2s;
+            font-size: 0.85rem;
+            letter-spacing: 0.3px;
+        }
+
+        .tab-btn i { margin-right: 6px; }
+
+        .tab-btn.active {
+            color: var(--green-primary);
+            border-bottom: 3px solid var(--green-primary);
+            background: rgba(0,230,118,0.08);
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px 16px;
+        }
+
+        .tab-pane {
+            display: none;
+            animation: fadeIn 0.25s ease;
+        }
+
+        .tab-pane.active {
+            display: block;
+        }
+
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(6px);} to { opacity: 1; transform: translateY(0);} }
+
+        .card {
+            background: var(--card-bg);
+            border-radius: 24px;
+            border: 1px solid var(--border-dim);
+            padding: 1.2rem;
+            margin-bottom: 1.8rem;
+            backdrop-filter: blur(2px);
+            transition: all 0.2s;
+        }
+
+        .section-title {
+            font-size: 1.4rem;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            border-left: 4px solid var(--blue-accent);
+            padding-left: 14px;
+        }
+
+        .grid-grupos {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .grupo-card {
+            background: #0f131b;
+            border-radius: 20px;
+            padding: 0.8rem;
+            border: 1px solid #1f2a34;
+        }
+
+        .grupo-header {
+            font-weight: 800;
+            font-size: 1.2rem;
+            margin-bottom: 12px;
+            display: inline-block;
+            background: #1e2a36;
+            padding: 4px 14px;
+            border-radius: 40px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.75rem;
+        }
+
+        th, td {
+            padding: 8px 4px;
+            text-align: center;
+            border-bottom: 1px solid var(--border-dim);
+        }
+
+        .txt-left { text-align: left; }
+
+        .jogo-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: #0a0e14;
+            margin: 6px 0;
+            padding: 6px 10px;
+            border-radius: 30px;
+            flex-wrap: wrap;
+            gap: 6px;
+            font-size: 0.75rem;
+        }
+
+        .jogo-data {
+            font-size: 0.65rem;
+            background: #1f2a34;
+            padding: 2px 6px;
+            border-radius: 20px;
+            min-width: 70px;
+        }
+
+        .confronto {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-weight: 500;
+            flex: 2;
+        }
+
+        .placar-chip {
+            background: #00000066;
+            border-radius: 12px;
+            padding: 2px 6px;
+            font-weight: bold;
+            letter-spacing: 1px;
+            min-width: 40px;
+            text-align: center;
+        }
+
+        .btn-simular {
+            background: linear-gradient(95deg, var(--green-primary), #00b352);
+            border: none;
+            width: 100%;
+            padding: 14px;
+            border-radius: 60px;
+            font-weight: 800;
+            color: #000;
+            margin-bottom: 24px;
+            cursor: pointer;
+            font-size: 1rem;
+            box-shadow: 0 4px 12px rgba(0,230,118,0.3);
+            transition: 0.2s;
+        }
+
+        .badge-gold {
+            background: var(--gold);
+            color: #1e1a0c;
+            padding: 2px 10px;
+            border-radius: 40px;
+            font-size: 0.7rem;
+            font-weight: bold;
+        }
+
+        .ranking-bolao tbody tr {
+            transition: 0.1s;
+        }
+
+        .btn-excluir {
+            background: rgba(255,77,77,0.2);
+            border: none;
+            color: var(--danger);
+            border-radius: 30px;
+            padding: 4px 8px;
+            font-size: 0.7rem;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .btn-excluir:hover {
+            background: var(--danger);
+            color: white;
+        }
+
+        .flex-form {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            align-items: flex-end;
+        }
+
+        input, select {
+            background: #0a0e14;
+            border: 1px solid var(--border-dim);
+            padding: 10px 12px;
+            border-radius: 20px;
+            color: white;
+            width: 100%;
+        }
+
+        .btn-small {
+            background: var(--blue-accent);
+            border: none;
+            padding: 8px 14px;
+            border-radius: 30px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+<header>
+    <h1>🏆 COPA DO MUNDO 2026</h1>
+    <p>48 seleções • Grupos A até L (oficial FIFA) • Bolão interativo com ranking dinâmico</p>
+</header>
+
+<div class="nav-tabs">
+    <button class="tab-btn active" data-tab="grupos">📋 GRUPOS</button>
+    <button class="tab-btn" data-tab="mata-mata">🏅 MATA-MATA</button>
+    <button class="tab-btn" data-tab="artilharia">⚽ ARTILHARIA</button>
+    <button class="tab-btn" data-tab="bolao">🎲 BOLÃO PRO</button>
+</div>
+
+<div class="container">
+    <div id="grupos" class="tab-pane active">
+        <button class="btn-simular" id="simularGlobalBtn">🌀 SIMULAR PRÓXIMA PARTIDA (TEMPO REAL)</button>
+        <div id="gruposContainer" class="grid-grupos"></div>
+    </div>
+
+    <div id="mata-mata" class="tab-pane">
+        <div class="card"><h2 class="section-title">🏆 OITAVAS DE FINAL</h2><div id="oitavas-list"></div></div>
+        <div class="card"><h2 class="section-title">⚡ QUARTAS DE FINAL</h2><div id="quartas-list"></div></div>
+        <div class="card"><h2 class="section-title">🌟 SEMIFINAIS</h2><div id="semi-list"></div></div>
+        <div class="card"><h2 class="section-title">🥇 GRANDE FINAL</h2><div id="final-list"></div></div>
+    </div>
+
+    <div id="artilharia" class="tab-pane">
+        <div class="card">
+            <h2 class="section-title">🔝 PRINCIPAIS GOLEADORES</h2>
+            <div id="top-artilheiros"></div>
+            <p style="font-size:12px; color:var(--text-muted); margin-top:12px;">*Gols atualizados a cada simulação de jogos.</p>
+        </div>
+    </div>
+
+    <div id="bolao" class="tab-pane">
+        <div class="card">
+            <h2 class="section-title">📌 ESCOLHER JOGO & PALPITE</h2>
+            <div class="flex-form">
+                <div style="flex:2"><label>Partida</label><select id="selectJogoBolao"></select></div>
+                <div style="flex:1"><label id="labelCasa">Mandante:</label><input type="number" id="palpiteCasa" value="1" min="0"></div>
+                <div style="flex:1"><label id="labelFora">Visitante:</label><input type="number" id="palpiteFora" value="0" min="0"></div>
+                <div style="flex:2"><label>Nome Amigo:</label><input type="text" id="nomeAmigo" placeholder="Ex: Ana, João, Carla"></div>
+                <div><button id="salvarPalpiteBtn" class="btn-small" style="margin-top:23px; background:var(--green-primary); color:#000;">➕ SALVAR PALPITE</button></div>
+            </div>
+            <div style="margin-top:12px; background:#00000030; border-radius:20px; padding:8px; text-align:center;">
+                <span id="previewJogo">⚽ Nenhum jogo selecionado</span>
+            </div>
+        </div>
+
+        <div class="card">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+                <h2 class="section-title" style="margin-bottom:0;">🏅 RANKING DO BOLÃO</h2>
+                <button id="limparTodosParticipantes" class="btn-excluir" style="background:#2a1a1a;">🗑️ Limpar todos</button>
+            </div>
+            <table class="ranking-bolao" style="width:100%">
+                <thead><tr><th class="txt-left">Participante</th><th>Palpite (Jogo)</th><th>Pontos</th><th style="width:55px"></th></tr></thead>
+                <tbody id="rankingBody"></tbody>
+            </table>
+        </div>
+        <div class="card">
+            <h2 class="section-title">📊 REGRAS</h2>
+            <p style="font-size:0.8rem">✅ Placar exato = 3 pontos | ✅ Acertar vencedor/empate = 1 ponto | ❌ Erro = 0 pontos.<br>
+            🔁 Pontuação atualizada automaticamente após cada simulação de jogo.</p>
+        </div>
+    </div>
+</div>
+
+<script>
+    // ---------- GRUPOS OFICIAIS DA COPA DO MUNDO 2026 (FIFA) ----------
+    // Fonte: Sporting News, FIFA, CNN Brasil [citation:1][citation:3][citation:9]
+    const gruposOficiais = {
+        A: ["México", "África do Sul", "Coreia do Sul", "República Tcheca"],
+        B: ["Canadá", "Bósnia e Herzegovina", "Catar", "Suíça"],
+        C: ["Brasil", "Marrocos", "Haiti", "Escócia"],
+        D: ["Estados Unidos", "Paraguai", "Austrália", "Turquia"],
+        E: ["Alemanha", "Curaçao", "Costa do Marfim", "Equador"],
+        F: ["Holanda", "Japão", "Suécia", "Tunísia"],
+        G: ["Bélgica", "Egito", "Irã", "Nova Zelândia"],
+        H: ["Espanha", "Cabo Verde", "Arábia Saudita", "Uruguai"],
+        I: ["França", "Senegal", "Iraque", "Noruega"],
+        J: ["Argentina", "Argélia", "Áustria", "Jordânia"],
+        K: ["Portugal", "RD Congo", "Uzbequistão", "Colômbia"],
+        L: ["Inglaterra", "Croácia", "Gana", "Panamá"]
+    };
+
+    let grupos = {};
+    let jogosGrupos = [];
+    let artilheirosGlobal = [
+        {nome:"Vinicius Jr", time:"Brasil", gols:0}, {nome:"Mbappé", time:"França", gols:0}, {nome:"Haaland", time:"Noruega", gols:0},
+        {nome:"Messi", time:"Argentina", gols:0}, {nome:"Kane", time:"Inglaterra", gols:0}, {nome:"Griezmann", time:"França", gols:0},
+        {nome:"Rodrygo", time:"Brasil", gols:0}, {nome:"Musiala", time:"Alemanha", gols:0}, {nome:"Lewandowski", time:"Polônia", gols:0}
+    ];
+
+    function initGrupos() {
+        for(let [letra, times] of Object.entries(gruposOficiais)) {
+            let classificacao = times.map(nome => ({nome, p:0, j:0, v:0, sg:0, golsPro:0, golsContra:0}));
+            let jogos = [];
+            for(let i=0; i<times.length; i++) {
+                for(let j=i+1; j<times.length; j++) {
+                    jogos.push({
+                        id: `G${letra}_${i}_${j}_${Date.now()}_${Math.random()}`,
+                        grupo: letra,
+                        casa: times[i],
+                        fora: times[j],
+                        golsCasa: null,
+                        golsFora: null,
+                        finalizado: false
+                    });
+                }
+            }
+            grupos[letra] = { classificacao, jogos, nomeGrupo: `Grupo ${letra}` };
+            jogosGrupos.push(...jogos);
+        }
+    }
+
+    let mataMata = {
+        oitavas: Array(8).fill().map((_,idx)=>({id:`O${idx}`, casa: `1º Grupo ${String.fromCharCode(65+idx)}`, fora: `2º Grupo ${String.fromCharCode(65+((idx+7)%8))}`, golsCasa:null, golsFora:null, finalizado:false})),
+        quartas: Array(4).fill().map((_,idx)=>({id:`Q${idx}`, casa:`Vencedor O${idx*2}`, fora:`Vencedor O${idx*2+1}`, golsCasa:null, golsFora:null, finalizado:false})),
+        semifinais: Array(2).fill().map((_,idx)=>({id:`S${idx}`, casa:`Vencedor Q${idx*2}`, fora:`Vencedor Q${idx*2+1}`, golsCasa:null, golsFora:null, finalizado:false})),
+        final: [{id:"FINAL", casa:"Vencedor S0", fora:"Vencedor S1", golsCasa:null, golsFora:null, finalizado:false}]
+    };
+
+    let palpites = [];
+
+    function getAllJogosFlat() {
+        let todos = [...jogosGrupos];
+        todos.push(...mataMata.oitavas, ...mataMata.quartas, ...mataMata.semifinais, ...mataMata.final);
+        return todos;
+    }
+
+    function findJogoById(id) {
+        return getAllJogosFlat().find(j => j.id == id);
+    }
+
+    function atualizarPontuacaoBolao() {
+        for(let palpite of palpites) {
+            const jogo = findJogoById(palpite.jogoId);
+            if(jogo && jogo.finalizado === true && jogo.golsCasa !== null) {
+                const acertouExato = (palpite.palpiteCasa === jogo.golsCasa && palpite.palpiteFora === jogo.golsFora);
+                const vencedorReal = Math.sign(jogo.golsCasa - jogo.golsFora);
+                const vencedorPalpite = Math.sign(palpite.palpiteCasa - palpite.palpiteFora);
+                if(acertouExato) palpite.pontos = 3;
+                else if(vencedorReal === vencedorPalpite) palpite.pontos = 1;
+                else palpite.pontos = 0;
+            }
+        }
+        renderRankingBolao();
+    }
+
+    function renderRankingBolao() {
+        const sorted = [...palpites].sort((a,b)=>b.pontos - a.pontos);
+        const tbody = document.getElementById('rankingBody');
+        tbody.innerHTML = sorted.map(p => {
+            const j = findJogoById(p.jogoId);
+            const jogoNome = j ? `${j.casa} x ${j.fora}` : "Jogo ?";
+            return `<tr>
+                        <td class="txt-left"><strong>${escapeHtml(p.nome)}</strong></td>
+                        <td style="font-size:0.75rem;">${jogoNome}<br>${p.palpiteCasa} - ${p.palpiteFora}</td>
+                        <td><span class="badge-gold">${p.pontos} pts</span></td>
+                        <td><button class="btn-excluir" data-nome="${p.nome}" data-jogo="${p.jogoId}" onclick="excluirPalpite('${p.nome}', '${p.jogoId}')">🗑️</button></td>
+                      </tr>`;
+        }).join('');
+        if(palpites.length === 0) tbody.innerHTML = '<tr><td colspan="4" style="text-align:center">Nenhum participante ainda</td></tr>';
+    }
+
+    window.excluirPalpite = function(nome, jogoId) {
+        palpites = palpites.filter(p => !(p.nome === nome && p.jogoId === jogoId));
+        renderRankingBolao();
+    };
+
+    function salvarPalpiteUI() {
+        const nome = document.getElementById('nomeAmigo').value.trim();
+        const palpiteCasa = parseInt(document.getElementById('palpiteCasa').value);
+        const palpiteFora = parseInt(document.getElementById('palpiteFora').value);
+        const selectJogo = document.getElementById('selectJogoBolao');
+        const jogoId = selectJogo.value;
+        if(!nome) { alert("Digite o nome do participante"); return; }
+        if(isNaN(palpiteCasa) || isNaN(palpiteFora)) { alert("Placar inválido"); return; }
+        const jogo = findJogoById(jogoId);
+        if(!jogo) { alert("Jogo não encontrado"); return; }
+        const existe = palpites.find(p => p.nome === nome && p.jogoId === jogoId);
+        if(existe) {
+            existe.palpiteCasa = palpiteCasa;
+            existe.palpiteFora = palpiteFora;
+        } else {
+            palpites.push({ nome, jogoId, palpiteCasa, palpiteFora, pontos: 0 });
+        }
+        atualizarPontuacaoBolao();
+        document.getElementById('nomeAmigo').value = '';
+        renderRankingBolao();
+        alert(`Palpite salvo: ${nome} - ${jogo.casa} ${palpiteCasa}x${palpiteFora} ${jogo.fora}`);
+    }
+
+    function popularSelectBolao() {
+        const select = document.getElementById('selectJogoBolao');
+        select.innerHTML = '';
+        let todosJogosDisplay = getAllJogosFlat();
+        todosJogosDisplay.forEach(j => {
+            const option = document.createElement('option');
+            option.value = j.id;
+            option.textContent = `${j.casa} 🆚 ${j.fora}`;
+            select.appendChild(option);
+        });
+        select.onchange = () => {
+            const j = findJogoById(select.value);
+            if(j) {
+                document.getElementById('previewJogo').innerHTML = `⚽ JOGO: ${j.casa} × ${j.fora}`;
+                document.getElementById('labelCasa').innerHTML = `${j.casa}:`;
+                document.getElementById('labelFora').innerHTML = `${j.fora}:`;
+            }
+        };
+        if(select.options.length) select.dispatchEvent(new Event('change'));
+    }
+
+    function simularJogo(jogo, contextoGrupo = null) {
+        if(jogo.finalizado) return false;
+        let golsCasa = Math.floor(Math.random() * 5);
+        let golsFora = Math.floor(Math.random() * 5);
+        const isMata = (mataMata.oitavas.includes(jogo) || mataMata.quartas.includes(jogo) || mataMata.semifinais.includes(jogo) || mataMata.final.includes(jogo));
+        if(isMata && golsCasa === golsFora) {
+            golsCasa += Math.floor(Math.random() * 2) + 1;
+        }
+        jogo.golsCasa = golsCasa;
+        jogo.golsFora = golsFora;
+        jogo.finalizado = true;
+
+        const timesEnvolvidos = [jogo.casa, jogo.fora];
+        artilheirosGlobal.forEach(art => {
+            if(timesEnvolvidos.includes(art.time)) {
+                let golsMarcados = 0;
+                if(art.time === jogo.casa) golsMarcados = jogo.golsCasa > 0 ? Math.floor(Math.random() * (jogo.golsCasa+1)) : 0;
+                else golsMarcados = jogo.golsFora > 0 ? Math.floor(Math.random() * (jogo.golsFora+1)) : 0;
+                if(golsMarcados > 0) art.gols += Math.min(golsMarcados, 2);
+            }
+        });
+
+        if(contextoGrupo && grupos[contextoGrupo]) {
+            const group = grupos[contextoGrupo];
+            const timeCasaStat = group.classificacao.find(t => t.nome === jogo.casa);
+            const timeForaStat = group.classificacao.find(t => t.nome === jogo.fora);
+            if(timeCasaStat && timeForaStat) {
+                timeCasaStat.j++; timeForaStat.j++;
+                timeCasaStat.golsPro += golsCasa; timeCasaStat.golsContra += golsFora;
+                timeForaStat.golsPro += golsFora; timeForaStat.golsContra += golsCasa;
+                timeCasaStat.sg = timeCasaStat.golsPro - timeCasaStat.golsContra;
+                timeForaStat.sg = timeForaStat.golsPro - timeForaStat.golsContra;
+                if(golsCasa > golsFora) { timeCasaStat.p += 3; timeCasaStat.v++; }
+                else if(golsFora > golsCasa) { timeForaStat.p += 3; timeForaStat.v++; }
+                else { timeCasaStat.p += 1; timeForaStat.p += 1; }
+                group.classificacao.sort((a,b)=> b.p - a.p || b.sg - a.sg);
+            }
+        }
+        return true;
+    }
+
+    function atualizarClassificacaoMataMata() {
+        const ordemGrupos = ['A','B','C','D','E','F','G','H','I','J','K','L'];
+        for(let i=0; i<8; i++) {
+            const grupoLetra = ordemGrupos[i];
+            const grupo = grupos[grupoLetra];
+            if(grupo && grupo.classificacao.length >=2) {
+                mataMata.oitavas[i].casa = grupo.classificacao[0]?.nome || `1º ${grupoLetra}`;
+                const segundoGrupo = ordemGrupos[(i+7)%8];
+                const grupoSeg = grupos[segundoGrupo];
+                mataMata.oitavas[i].fora = grupoSeg?.classificacao[1]?.nome || `2º ${segundoGrupo}`;
+            }
+        }
+        for(let i=0; i<4; i++) {
+            const o1 = mataMata.oitavas[i*2];
+            const o2 = mataMata.oitavas[i*2+1];
+            mataMata.quartas[i].casa = (o1.finalizado && o1.golsCasa > o1.golsFora) ? o1.casa : (o1.finalizado && o1.golsFora > o1.golsCasa) ? o1.fora : `Vencedor O${i*2}`;
+            mataMata.quartas[i].fora = (o2.finalizado && o2.golsCasa > o2.golsFora) ? o2.casa : (o2.finalizado && o2.golsFora > o2.golsCasa) ? o2.fora : `Vencedor O${i*2+1}`;
+        }
+        for(let i=0; i<2; i++) {
+            const q1 = mataMata.quartas[i*2];
+            const q2 = mataMata.quartas[i*2+1];
+            mataMata.semifinais[i].casa = (q1.finalizado && q1.golsCasa > q1.golsFora) ? q1.casa : (q1.finalizado && q1.golsFora > q1.golsCasa) ? q1.fora : `Vencedor Q${i*2}`;
+            mataMata.semifinais[i].fora = (q2.finalizado && q2.golsCasa > q2.golsFora) ? q2.casa : (q2.finalizado && q2.golsFora > q2.golsCasa) ? q2.fora : `Vencedor Q${i*2+1}`;
+        }
+        const finalMatch = mataMata.final[0];
+        if(mataMata.semifinais[0]?.finalizado && mataMata.semifinais[1]?.finalizado) {
+            finalMatch.casa = (mataMata.semifinais[0].golsCasa > mataMata.semifinais[0].golsFora) ? mataMata.semifinais[0].casa : mataMata.semifinais[0].fora;
+            finalMatch.fora = (mataMata.semifinais[1].golsCasa > mataMata.semifinais[1].golsFora) ? mataMata.semifinais[1].casa : mataMata.semifinais[1].fora;
+        }
+    }
+
+    function renderGrupos() {
+        const container = document.getElementById('gruposContainer');
+        container.innerHTML = '';
+        const ordemGrupos = ['A','B','C','D','E','F','G','H','I','J','K','L'];
+        for(let letra of ordemGrupos) {
+            const grupo = grupos[letra];
+            if(!grupo) continue;
+            const card = document.createElement('div');
+            card.className = 'grupo-card';
+            card.innerHTML = `<div class="grupo-header">📌 Grupo ${letra}</div>
+            <table><thead><tr><th class="txt-left">Seleção</th><th>P</th><th>J</th><th>V</th><th>SG</th></tr></thead>
+            <tbody>${grupo.classificacao.map(t => `<tr><td class="txt-left">${t.nome}</td><td>${t.p}</td><td>${t.j}</td><td>${t.v}</td><td>${t.sg}</td></tr>`).join('')}</tbody></table>
+            <div style="margin-top:12px;">${grupo.jogos.slice(0,6).map(j => `<div class="jogo-item"><span class="jogo-data">📅 Fase Grupos</span><div class="confronto">${j.casa} 🆚 ${j.fora}</div><div class="placar-chip">${j.finalizado ? `${j.golsCasa} – ${j.golsFora}` : '⏳ não disputado'}</div></div>`).join('')}</div>`;
+            container.appendChild(card);
+        }
+    }
+
+    function renderMataMata() {
+        const renderJogos = (jogosArray, elementId) => {
+            const div = document.getElementById(elementId);
+            div.innerHTML = jogosArray.map(j => `<div class="jogo-item"><div class="confronto">${j.casa} 🆚 ${j.fora}</div><div class="placar-chip">${j.finalizado ? `${j.golsCasa} – ${j.golsFora}` : '❌ não realizado'}</div></div>`).join('');
+        };
+        renderJogos(mataMata.oitavas, 'oitavas-list');
+        renderJogos(mataMata.quartas, 'quartas-list');
+        renderJogos(mataMata.semifinais, 'semi-list');
+        renderJogos(mataMata.final, 'final-list');
+    }
+
+    function renderArtilharia() {
+        const top = [...artilheirosGlobal].sort((a,b)=>b.gols - a.gols).slice(0,8);
+        const div = document.getElementById('top-artilheiros');
+        div.innerHTML = top.map(a => `<div class="jogo-item" style="justify-content:space-between"><span><strong>${a.nome}</strong> (${a.time})</span><span class="badge-gold">⚽ ${a.gols}</span></div>`).join('');
+    }
+
+    function proximaSimulacao() {
+        let naoFinalizado = getAllJogosFlat().filter(j => !j.finalizado);
+        if(naoFinalizado.length === 0) { alert("🏆 CAMPEONATO FINALIZADO! Parabéns aos campeões."); return false; }
+        const next = naoFinalizado[0];
+        let grupoContexto = null;
+        for(let [letra, grupo] of Object.entries(grupos)) {
+            if(grupo.jogos.includes(next)) grupoContexto = letra;
+        }
+        simularJogo(next, grupoContexto);
+        atualizarClassificacaoMataMata();
+        atualizarPontuacaoBolao();
+        renderAll();
+        return true;
+    }
+
+    function renderAll() {
+        renderGrupos();
+        renderMataMata();
+        renderArtilharia();
+        renderRankingBolao();
+        popularSelectBolao();
+    }
+
+    function limparTodosParticipantes() {
+        if(confirm("⚠️ Isso removerá TODOS os participantes do bolão. Deseja continuar?")) {
+            palpites = [];
+            renderRankingBolao();
+        }
+    }
+
+    document.getElementById('simularGlobalBtn').onclick = () => { proximaSimulacao(); };
+    document.getElementById('salvarPalpiteBtn').onclick = salvarPalpiteUI;
+    document.getElementById('limparTodosParticipantes').onclick = limparTodosParticipantes;
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+            document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+            btn.classList.add('active');
+            const tabId = btn.getAttribute('data-tab');
+            document.querySelectorAll('.tab-pane').forEach(pane=>pane.classList.remove('active'));
+            document.getElementById(tabId).classList.add('active');
+        });
+    });
+
+    function escapeHtml(str) { return str.replace(/[&<>]/g, function(m){if(m==='&') return '&amp;'; if(m==='<') return '&lt;'; if(m==='>') return '&gt;'; return m;}); }
+
+    initGrupos();
+    renderAll();
+    popularSelectBolao();
+</script>
+</body>
+</html>
